@@ -93,9 +93,21 @@ function jump(t) {
 }
 rows.forEach((row,n) => row.querySelector('.pick').addEventListener('click',() => n === index ? toggle() : changeTrack(n)));
 byId('toggle').addEventListener('click',toggle);
-albumPlay.addEventListener('click',() => audio.ended && index === rows.length-1 ? changeTrack(0) : toggle());
+albumPlay.addEventListener('click',() => audio.ended && !audio.loop && index === rows.length-1 ? changeTrack(0) : toggle());
 byId('prev').addEventListener('click',() => changeTrack(index-1));
 byId('next').addEventListener('click',() => changeTrack(index+1));
+const repeatButton = byId('repeat-one');
+const repeatKey = 'weihao:2026:repeat-one';
+function setRepeatOne(enabled) {
+  audio.loop = enabled;
+  repeatButton.setAttribute('aria-pressed', String(enabled));
+  repeatButton.title = enabled ? 'Turn off repeat one' : 'Repeat this track';
+}
+try { setRepeatOne(localStorage.getItem(repeatKey) === 'on'); } catch { setRepeatOne(false); }
+repeatButton.addEventListener('click', () => {
+  setRepeatOne(!audio.loop);
+  try { localStorage.setItem(repeatKey, audio.loop ? 'on' : 'off'); } catch {}
+});
 seek.addEventListener('input',() => jump(Number(seek.value)));
 audio.addEventListener('loadedmetadata',() => {
   if (startAt) { audio.currentTime = Math.min(startAt, Math.max(0, audio.duration-0.1)); startAt=0; }
