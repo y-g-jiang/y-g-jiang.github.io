@@ -1,21 +1,21 @@
 {
   "product": "Jiangtherapee Bridge",
   "channel": "stable",
-  "version": "19.1.1",
-  "title": "JSR_V19.1.1",
+  "version": "18.5.1",
+  "title": "JSR_V18.5.1 · K14 月亮拍摄提示",
   "notes": [
-    "新版下载：https://github.com/y-g-jiang/Jiangtherapee-Super-Resolution-World-Best/releases/download/jsr-v19.1.1/JSR_V19.1.1.zip",
-    "新方法：秒级超分，适合低配电脑和大批量"
+    "新版下载：https://github.com/y-g-jiang/Jiangtherapee-Super-Resolution-World-Best/releases/download/jsr-v18.5.1/JSR_V18.5.1.zip",
+    "K14 · 14 张新增提示：“月亮视宁度差勿此模式”。"
   ],
   "installer": {
     "url": "https://y-g-jiang.github.io/bridge-support.html",
-    "size": 790257027,
-    "sha256": "705181974d7254f15cf33d8498e826675a4fbea02d21018aefda4f464179c5c8",
+    "size": 614542631,
+    "sha256": "8d3e250255ca9b2fb593ac0c396da365eb6bfc991c7c822b7401ebf029c7fb4e",
     "action": "author_support"
   },
   "package": {
-    "url": "https://github.com/y-g-jiang/Jiangtherapee-Super-Resolution-World-Best/releases/download/jsr-v19.1.1/JSR_V19.1.1.zip",
-    "size": 790257027,
-    "sha256": "705181974d7254f15cf33d8498e826675a4fbea02d21018aefda4f464179c5c8"
+    "url": "https://github.com/y-g-jiang/Jiangtherapee-Super-Resolution-World-Best/releases/download/jsr-v18.5.1/JSR_V18.5.1.zip",
+    "size": 614542631,
+    "sha256": "8d3e250255ca9b2fb593ac0c396da365eb6bfc991c7c822b7401ebf029c7fb4e"
   }
 }
