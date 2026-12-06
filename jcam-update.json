@@ -3,17 +3,17 @@
   "product": "JCam",
   "channel": "beta",
   "release": {
-    "version": "6.4.2",
-    "title": "加入对天玑等芯片的支持",
+    "version": "6.4.3",
+    "title": "JTL 提速与一瞬兼容性更新",
     "notes": [
-      "JSR N7 自动选择设备可用的推理后端。天玑优先尝试 NeuroPilot APU，骁龙优先尝试 HTP。",
-      "首次切入 JSR N7 显示一次性能提示。",
-      "早期 0.14.0 内测包的签名与本版不同，迁移前请先备份要保留的数据。"
+      "JTL 加快 10 位 Linear DNG 导出。",
+      "一瞬新增天玑兼容路径，可在 APU、GPU 与 CPU 间回退。",
+      "修复部分压缩 DNG 无法进行一瞬显影的问题。"
     ],
     "package": {
-      "url": "https://github.com/y-g-jiang/Jiangtherapee-Cam/releases/download/JCAMR6.4.2/JCAMR6.4.2.apk",
-      "size": 580452274,
-      "sha256": "9eca8c22aea7a384acca1b3caee97b1730d4a0c786dee76a2caba9d182bf9a9d"
+      "url": "https://github.com/y-g-jiang/Jiangtherapee-Cam/releases/download/JCAMR6.4.3/JCAMR6.4.3.apk",
+      "size": 581975986,
+      "sha256": "8997f37288a0cf499ba4cf53ca946d8cc8a6dcb2680076fe518cf45738dabdd8"
     }
   }
 }
