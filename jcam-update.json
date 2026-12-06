@@ -3,17 +3,17 @@
   "product": "JCam",
   "channel": "beta",
   "release": {
-    "version": "0.14.0",
-    "title": "JCam 0.14.0 内测更新",
+    "version": "6.4.2",
+    "title": "加入对天玑等芯片的支持",
     "notes": [
-      "ToLeica 在手机上显影，可切换经典与生动、调整曲线，查看当前照片的显影回放。",
-      "打开 DNG 后先显示快速预览，再在后台完成全尺寸显影。",
-      "每月首次开屏显示 Support Me，关闭后可从底部重新打开。所有功能均可使用。"
+      "JSR N7 自动选择设备可用的推理后端。天玑优先尝试 NeuroPilot APU，骁龙优先尝试 HTP。",
+      "首次切入 JSR N7 显示一次性能提示。",
+      "早期 0.14.0 内测包的签名与本版不同，迁移前请先备份要保留的数据。"
     ],
     "package": {
-      "url": "https://github.com/y-g-jiang/Jiangtherapee-Cam/releases/download/v0.14.0-beta/JCam-0.14.0-beta-arm64.apk",
-      "size": 229186197,
-      "sha256": "97be1c364fbbf7157ceb22a37afa22ced65e95f09904c6ecaee42200a9af846c"
+      "url": "https://github.com/y-g-jiang/Jiangtherapee-Cam/releases/download/JCAMR6.4.2/JCAMR6.4.2.apk",
+      "size": 580452274,
+      "sha256": "9eca8c22aea7a384acca1b3caee97b1730d4a0c786dee76a2caba9d182bf9a9d"
     }
   }
 }
