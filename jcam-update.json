@@ -3,17 +3,16 @@
   "product": "JCam",
   "channel": "beta",
   "release": {
-    "version": "6.4.3",
-    "title": "JTL 提速与一瞬兼容性更新",
+    "version": "7.0.0",
+    "title": "JCam V7",
     "notes": [
-      "JTL 加快 10 位 Linear DNG 导出。",
-      "一瞬新增天玑兼容路径，可在 APU、GPU 与 CPU 间回退。",
-      "修复部分压缩 DNG 无法进行一瞬显影的问题。"
+      "ToLeica 支持直接打开线性 RGB DNG。",
+      "在相册打开 JTL 显影后，可手动选择要导入的 RAW。"
     ],
     "package": {
-      "url": "https://github.com/y-g-jiang/Jiangtherapee-Cam/releases/download/JCAMR6.4.3/JCAMR6.4.3.apk",
-      "size": 581975986,
-      "sha256": "8997f37288a0cf499ba4cf53ca946d8cc8a6dcb2680076fe518cf45738dabdd8"
+      "url": "https://github.com/y-g-jiang/Jiangtherapee-Cam/releases/download/v7.0.0/JCam-V7.apk",
+      "size": 584073138,
+      "sha256": "8f3cacde155eb425d11de5fe69340450bd1e1b67dab5a091ae686dbb948940b1"
     }
   }
 }
