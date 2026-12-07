@@ -3,17 +3,19 @@
   "product": "JCam",
   "channel": "beta",
   "release": {
-    "version": "7.3.0",
-    "title": "JCam V7.3",
+    "version": "8.0.0",
+    "title": "JCam V8",
     "notes": [
-      "修复 JTL 显影 N7 线性 DNG 时，过亮区域出现大面积紫色和彩虹晕的问题。",
-      "N7 以原始线性尺度写入 16 位无损压缩 DNG。镜头渐晕增益独立记录，由机内 JTL 在高光恢复后应用。",
-      "单帧 RAW 的配套 JPEG 与 N7 共用 S5M2X 风格显影。"
+      "JSR N7 更新重建模型。在多帧 RAW 配准后，按 Bayer 相位估计光子噪声和读出噪声。",
+      "修复长焦暗光下的欠曝。N7 自动曝光在 ISO 到顶且仍欠曝时，会适当延长快门。",
+      "点按对焦后保持锁定。手动调焦后立即按快门，拍摄会等镜头稳定。",
+      "修复从滤镜库进入一瞬时，关闭白平衡锁定后仍可能偏绿的问题。",
+      "公开版隐藏夜景模式，拍摄菜单保留单帧 DNG 和 JSR N7。"
     ],
     "package": {
-      "url": "https://github.com/y-g-jiang/Jiangtherapee-Cam/releases/download/v7.3.0/JCam-V7.3.apk",
-      "size": 578191282,
-      "sha256": "2ab5ff562286b7c50a1cb9812960c06dd09dbee5d204dbd324e989287aad261a"
+      "url": "https://github.com/y-g-jiang/Jiangtherapee-Cam/releases/download/v8.0.0/JCam-V8.apk",
+      "size": 591386244,
+      "sha256": "1e2ef69578ee052a486ce28d8b04bfb6ddbd606b6eb897f9402479c3d2f05dd3"
     }
   }
 }
