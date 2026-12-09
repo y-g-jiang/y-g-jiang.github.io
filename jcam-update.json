@@ -3,17 +3,18 @@
   "product": "JCam",
   "channel": "beta",
   "release": {
-    "version": "8.4.5",
-    "title": "JCam 8.4.5",
+    "version": "8.4.6",
+    "title": "JCam 8.4.6",
     "notes": [
-      "加入安全模式。5 秒内再次从桌面启动时自动进入。超过 5 秒且在 1 分钟内再次启动时，可点左下角「进安全模式」。安全模式使用 7.3 的镜头枚举。",
-      "解决打开相机时的闪退问题。",
-      "N7 算法预计两天后更新。"
+      "N7 权重回退到 EMA24800。",
+      "开启 N7 去鬼影时，运动区域贡献帧不足 7 帧（含参考帧），该区域直接使用单帧。",
+      "N7 下拉菜单新增高 ISO 夜拍提示。",
+      "包含相机启动安全模式。"
     ],
     "package": {
-      "url": "https://github.com/y-g-jiang/Jiangtherapee-Cam/releases/download/v8.4b/JCam-8.4.5.apk",
+      "url": "https://github.com/y-g-jiang/Jiangtherapee-Cam/releases/download/v8.4b/JCam-8.4.6.apk",
       "size": 603490281,
-      "sha256": "ae100599ba336f7d407ff88d1e895662f34787624050182b34121587c9a87eb4"
+      "sha256": "b43e339d5952459f7b72a906df133693b6ad3e221154b6d23d2710e3a461470a"
     }
   }
 }
