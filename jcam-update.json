@@ -3,16 +3,17 @@
   "product": "JCam",
   "channel": "beta",
   "release": {
-    "version": "8.4.4",
-    "title": "JCam V8.4b",
+    "version": "8.4.5",
+    "title": "JCam 8.4.5",
     "notes": [
+      "加入安全模式。5 秒内再次从桌面启动时自动进入。超过 5 秒且在 1 分钟内再次启动时，可点左下角「进安全模式」。安全模式使用 7.3 的镜头枚举。",
       "解决打开相机时的闪退问题。",
       "N7 算法预计两天后更新。"
     ],
     "package": {
-      "url": "https://github.com/y-g-jiang/Jiangtherapee-Cam/releases/download/v8.4b/JCam-V8.4b-8.4.4.apk",
-      "size": 598063081,
-      "sha256": "b7980f54699c83f883a47d0ff58dad3f1bef40ad7d86c134e6684a13f4af3d48"
+      "url": "https://github.com/y-g-jiang/Jiangtherapee-Cam/releases/download/v8.4b/JCam-8.4.5.apk",
+      "size": 603490281,
+      "sha256": "ae100599ba336f7d407ff88d1e895662f34787624050182b34121587c9a87eb4"
     }
   }
 }
