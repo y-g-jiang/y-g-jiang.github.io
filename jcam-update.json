@@ -3,18 +3,16 @@
   "product": "JCam",
   "channel": "beta",
   "release": {
-    "version": "8.4.6",
-    "title": "JCam 8.4.6",
+    "version": "8.4.7",
+    "title": "JCam 8.4.7",
     "notes": [
-      "N7 权重回退到 EMA24800。",
-      "开启 N7 去鬼影时，运动区域贡献帧不足 7 帧（含参考帧），该区域直接使用单帧。",
-      "N7 下拉菜单新增高 ISO 夜拍提示。",
-      "包含相机启动安全模式。"
+      "改善 JSR N7 长焦 RAW 兼容性。落盘连拍可使用部分较大的普通 RAW 输出，例如 4624×3472 RAW_SENSOR。",
+      "保留 EMA24800、运动区域单帧回退和相机启动安全模式。"
     ],
     "package": {
-      "url": "https://github.com/y-g-jiang/Jiangtherapee-Cam/releases/download/v8.4b/JCam-8.4.6.apk",
+      "url": "https://github.com/y-g-jiang/Jiangtherapee-Cam/releases/download/v8.4b/JCam-8.4.7.apk",
       "size": 603490281,
-      "sha256": "b43e339d5952459f7b72a906df133693b6ad3e221154b6d23d2710e3a461470a"
+      "sha256": "9acf9e1aa08fa14b7aa6c504fc76773e8d15f79d12846c6a4aa30f66e54e464d"
     }
   }
 }
