@@ -3,19 +3,17 @@
   "product": "JCam",
   "channel": "beta",
   "release": {
-    "version": "8.0.0",
-    "title": "JCam V8",
+    "version": "8.4.0",
+    "title": "JCam V8.4",
     "notes": [
-      "JSR N7 更新重建模型。在多帧 RAW 配准后，按 Bayer 相位估计光子噪声和读出噪声。",
-      "修复长焦暗光下的欠曝。N7 自动曝光在 ISO 到顶且仍欠曝时，会适当延长快门。",
-      "点按对焦后保持锁定。手动调焦后立即按快门，拍摄会等镜头稳定。",
-      "修复从滤镜库进入一瞬时，关闭白平衡锁定后仍可能偏绿的问题。",
-      "公开版隐藏夜景模式，拍摄菜单保留单帧 DNG 和 JSR N7。"
+      "JSR N7 更新重建权重，加入 2～20 帧留存条件的专项训练。",
+      "修复部分机型在单帧 JPEG 显影和多帧预览中因 CPU 线程亲和性导致的闪退。",
+      "拍摄菜单提供单帧 DNG 和 JSR N7，左下角显示 v8.4。"
     ],
     "package": {
-      "url": "https://github.com/y-g-jiang/Jiangtherapee-Cam/releases/download/v8.0.0/JCam-V8.apk",
-      "size": 591386244,
-      "sha256": "1e2ef69578ee052a486ce28d8b04bfb6ddbd606b6eb897f9402479c3d2f05dd3"
+      "url": "https://github.com/y-g-jiang/Jiangtherapee-Cam/releases/download/v8.4/JCam-V8.4.apk",
+      "size": 603486185,
+      "sha256": "99c66b8caeb4604f08373eb1707356e78614e88a60c543fe1579dba597577793"
     }
   }
 }
