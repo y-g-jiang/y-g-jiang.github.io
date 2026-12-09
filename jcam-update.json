@@ -3,17 +3,16 @@
   "product": "JCam",
   "channel": "beta",
   "release": {
-    "version": "8.4.0",
-    "title": "JCam V8.4",
+    "version": "8.4.2",
+    "title": "JCam V8.4b",
     "notes": [
-      "JSR N7 更新重建权重，加入 2～20 帧留存条件的专项训练。",
-      "修复部分机型在单帧 JPEG 显影和多帧预览中因 CPU 线程亲和性导致的闪退。",
-      "拍摄菜单提供单帧 DNG 和 JSR N7，左下角显示 v8.4。"
+      "解决打开相机时的闪退问题。",
+      "N7 算法预计两天后更新。"
     ],
     "package": {
-      "url": "https://github.com/y-g-jiang/Jiangtherapee-Cam/releases/download/v8.4/JCam-V8.4.apk",
-      "size": 603486185,
-      "sha256": "99c66b8caeb4604f08373eb1707356e78614e88a60c543fe1579dba597577793"
+      "url": "https://github.com/y-g-jiang/Jiangtherapee-Cam/releases/download/v8.4b/JCam-V8.4b-Startup-Fix.apk",
+      "size": 598063081,
+      "sha256": "946a7df30aac31ed5b9da0e383c3877f2eb3c735e08bc498c9527671a558ac23"
     }
   }
 }
