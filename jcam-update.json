@@ -3,16 +3,16 @@
   "product": "JCam",
   "channel": "beta",
   "release": {
-    "version": "8.4.2",
+    "version": "8.4.4",
     "title": "JCam V8.4b",
     "notes": [
       "解决打开相机时的闪退问题。",
       "N7 算法预计两天后更新。"
     ],
     "package": {
-      "url": "https://github.com/y-g-jiang/Jiangtherapee-Cam/releases/download/v8.4b/JCam-V8.4b-Startup-Fix.apk",
+      "url": "https://github.com/y-g-jiang/Jiangtherapee-Cam/releases/download/v8.4b/JCam-V8.4b-8.4.4.apk",
       "size": 598063081,
-      "sha256": "946a7df30aac31ed5b9da0e383c3877f2eb3c735e08bc498c9527671a558ac23"
+      "sha256": "b7980f54699c83f883a47d0ff58dad3f1bef40ad7d86c134e6684a13f4af3d48"
     }
   }
 }
