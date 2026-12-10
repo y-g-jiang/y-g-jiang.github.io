@@ -3,16 +3,19 @@
   "product": "JCam",
   "channel": "beta",
   "release": {
-    "version": "8.4.7",
-    "title": "JCam 8.4.7",
+    "version": "8.4.8",
+    "title": "JCam 8.4.8",
     "notes": [
-      "改善 JSR N7 长焦 RAW 兼容性。落盘连拍可使用部分较大的普通 RAW 输出，例如 4624×3472 RAW_SENSOR。",
-      "保留 EMA24800、运动区域单帧回退和相机启动安全模式。"
+      "JTL 接入 GalleryAI 的 Bayer RAW 高光处理，保留镜头原有的暗角表现。",
+      "加快 JTL 预览、颗粒处理及 TIFF、JPEG、DNG 导出。",
+      "JSR N7 换回 EMA8360 权重，保留运动区域的单帧回退。",
+      "安装包通过夸克网盘分发。"
     ],
     "package": {
-      "url": "https://github.com/y-g-jiang/Jiangtherapee-Cam/releases/download/v8.4b/JCam-8.4.7.apk",
-      "size": 603490281,
-      "sha256": "9acf9e1aa08fa14b7aa6c504fc76773e8d15f79d12846c6a4aa30f66e54e464d"
+      "url": "https://y-g-jiang.github.io/jcam-download.html",
+      "share_url": "https://pan.quark.cn/s/ada050e70673",
+      "size": 603727922,
+      "sha256": "75c398d6e1e86609b5d20b70f8e60329ed43ed29c1b3e23297daad0be56ca473"
     }
   }
 }
