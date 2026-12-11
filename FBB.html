@@ -54,7 +54,7 @@ h1 em{font-style:normal;color:var(--accent)}
 .statement .label{font:600 11.5px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
 .statement p{margin:0;font-size:16.5px;line-height:1.9;overflow-wrap:anywhere}
 .statement p+p{margin-top:.7em;color:var(--ink-2);font-size:15px}
-.statement strong{font-weight:600}
+.statement strong{font-family:var(--sans);font-weight:600;color:var(--ink);letter-spacing:.01em;white-space:nowrap}
 
 /* ── section heads ────────────────────────────────────── */
 section{padding:14px 0 8px}
@@ -190,8 +190,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
   <aside class="statement" role="note">
     <div class="label">声明</div>
     <div>
-      <p><strong>本站仅转载并更新 <a href="https://github.com/aoyukkk/forest-bird-af" target="_blank" rel="noopener">github.com/aoyukkk/forest-bird-af</a> 中的官方测试结果，我并没有参与评测。</strong>本站的作用是收集复现材料，并第一时间把排名更新出来。</p>
-      <p>评测协议、输入数据、权重与最终解释权均归上游仓库及其作者；任何数值以上游发布为准。本页出现的机型名称为各自商标，仅作技术标识，不构成对任何厂商产品的评价或背书。</p>
+      <p>本站仅转载并更新 <a href="https://github.com/aoyukkk/forest-bird-af" target="_blank" rel="noopener">github.com/aoyukkk/forest-bird-af</a> 中的官方测试结果，<strong>我并没有参与评测</strong>。<strong>本站的作用</strong>是<strong>收集复现材料和权重</strong>，并第一时间把排名更新出来。</p>
     </div>
   </aside>
 
@@ -244,7 +243,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
       <li>带 <span class="star">*</span> 的多区域条目使用原生高分辨率输入或重叠切片，与冻结 384×256 单帧全图条目<b>不可直接比较</b>。</li>
       <li>检测门槛取各自工作点；尼康固件条目锁定 0.60 眼／0.50 头／0.40 鸟。BIRDNP 为第三方树叶抑制后处理；740／744／QDATA 为固件或模型版本代号。极小列负值表示背景罚分超过该子集得分（n = 132 困难帧）。</li>
     </ol>
-    <p class="footline">以上数值均转写自上游官方结果文件；本站不做评测、不参与评分，也不对任何机型作结论。</p>
   </section>
 
   <section id="protocol">
