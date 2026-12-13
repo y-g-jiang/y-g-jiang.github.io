@@ -3,19 +3,19 @@
   "product": "JCam",
   "channel": "beta",
   "release": {
-    "version": "8.4.8",
-    "title": "JCam 8.4.8",
+    "version": "10.1.0",
+    "title": "JCam 10.1",
     "notes": [
-      "JTL 接入 GalleryAI 的 Bayer RAW 高光处理，保留镜头原有的暗角表现。",
-      "加快 JTL 预览、颗粒处理及 TIFF、JPEG、DNG 导出。",
-      "JSR N7 换回 EMA8360 权重，保留运动区域的单帧回退。",
-      "安装包通过夸克网盘分发。"
+      "JSR N7 更新至 EMA 197000 权重，加快多帧处理，改进骁龙和天玑设备适配。",
+      "JTL 减少 RAW 高光发粉，加快导出。",
+      "修复部分照片导出后 EXIF 丢失、方向异常、发灰和红色偏棕的问题。",
+      "可直接下载 APK，覆盖安装同签名旧版。"
     ],
     "package": {
-      "url": "https://y-g-jiang.github.io/jcam-download.html",
+      "url": "https://github.com/y-g-jiang/Jiangtherapee-Cam/releases/download/v10.1/JCam-10.1.apk",
       "share_url": "https://pan.quark.cn/s/ada050e70673",
-      "size": 603727922,
-      "sha256": "75c398d6e1e86609b5d20b70f8e60329ed43ed29c1b3e23297daad0be56ca473"
+      "size": 635227244,
+      "sha256": "58d1e692847346679e529399ce42a377b8ae120b830592f30319d7bfaa5436ad"
     }
   }
 }
