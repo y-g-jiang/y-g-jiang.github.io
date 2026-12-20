@@ -7,13 +7,13 @@
     "title": "JSR V19.3 · 预发布版",
     "notes": [
       "因为分析进展缓慢，我只好暂时借用adc来辅助解码私有字段保证兼容性，大家不要学我。",
-      "Windows x64 全包，内含 Adobe DNG Converter 运行组件。可自愿试用，原版本可继续使用。",
-      "全包下载 https://github.com/y-g-jiang/Jiangtherapee-Super-Resolution-World-Best/releases/download/jsr-v19.3.0/JSR_V19.3_Win64_Full.zip"
+      "夸克网盘 https://pan.quark.cn/s/b3cd3f680041",
+      "点击「下载新版本」会保存一个只含网址的 TXT 文件。复制其中的网址到浏览器，即可在夸克网盘下载。"
     ],
     "package": {
-      "url": "https://github.com/y-g-jiang/Jiangtherapee-Super-Resolution-World-Best/releases/download/jsr-v19.3.0/JSR_V19.3_Win64_Full.zip",
-      "size": 1438798608,
-      "sha256": "e41a6a10d3ee88420175effd9437f57a9981e88ff52ff9a83f9927f56a7d603f"
+      "url": "https://github.com/y-g-jiang/Jiangtherapee-Super-Resolution-World-Best/releases/download/jsr-v19.3.0/JSR_V19.3_Quark.txt",
+      "size": 35,
+      "sha256": "5ae446bf45b61db5fa0061c1d1c8685d0b4dbd5b08d599bf6f7206de8f33de4d"
     }
   }
 }
