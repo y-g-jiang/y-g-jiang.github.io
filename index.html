@@ -1,92 +1,1468 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f6f8fa" />
-    <title>README - 姜尧耕</title>
-    <script>
-        // Apply the persisted / system theme before first paint to avoid a flash.
-        (function () {
-            try {
-                var stored = localStorage.getItem('theme');
-                var theme = (stored === 'light' || stored === 'dark')
-                    ? stored
-                    : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-                document.documentElement.setAttribute('data-theme', theme);
-            } catch (e) { /* storage unavailable — fall back to CSS media query */ }
-        })();
-    </script>
-    <script defer src="https://cn.vercount.one/js"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        slate: {
-                            800: '#1e293b',
-                            900: '#0f172a',
-                        },
-                        cyan: {
-                            400: '#22d3ee',
-                        },
-                        blue: {
-                            500: '#3b82f6',
-                        },
-                        amber: {
-                            400: '#fbbf24',
-                        }
-                    },
-                    animation: {
-                        blob: "blob 7s infinite",
-                    },
-                    keyframes: {
-                        blob: {
-                            "0%": {
-                                transform: "translate(0px, 0px) scale(1)",
-                            },
-                            "33%": {
-                                transform: "translate(30px, -50px) scale(1.1)",
-                            },
-                            "66%": {
-                                transform: "translate(-20px, 20px) scale(0.9)",
-                            },
-                            "100%": {
-                                transform: "translate(0px, 0px) scale(1)",
-                            },
-                        },
-                    },
-                }
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jiang Yaogeng (姜尧耕) - Shanghai Jiao Tong University</title>
+    <style>
+        :root {
+            view-transition-name: none;
+        }
+        ::view-transition {
+            pointer-events: none;
+        }
+        ::view-transition-group(*) {
+            animation-duration: 300ms;
+            animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        ::view-transition-old(*):only-child {
+            animation: publication-exit 180ms ease-out both;
+        }
+        ::view-transition-new(*):only-child {
+            animation: publication-enter 260ms ease-out both;
+        }
+        @keyframes publication-exit {
+            to { opacity: 0; transform: translateY(-8px); }
+        }
+        @keyframes publication-enter {
+            from { opacity: 0; transform: translateY(10px); }
+        }
+        body {
+            background: #fff;
+            color: #000;
+            font-family: helvetica, arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            line-height: 1.45;
+            margin: 8px;
+        }
+        .page-shell {
+            width: 1100px;
+            max-width: 100%;
+            table-layout: fixed;
+        }
+        .page-shell > tbody > tr > td:first-child {
+            width: 0;
+            padding: 0;
+        }
+        .page-shell > tbody > tr > td:last-child {
+            width: 100%;
+            min-width: 0;
+        }
+        .section-sub {
+            font-size: 10pt;
+            font-weight: normal;
+            color: #555;
+        }
+        .exp-list {
+            font-size: 10pt;
+            line-height: 1.55;
+        }
+        .profile-reference {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.4em;
+            height: 1.4em;
+            vertical-align: -0.25em;
+            color: #315c85;
+            border-radius: 3px;
+            text-decoration: none;
+        }
+        .profile-reference:hover {
+            color: #1f3f5e;
+            background: #f0f3f6;
+        }
+        /* Publications heading & filters — cloned verbatim from richzhang.github.io */
+        .publication-heading {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 14px;
+            margin: 0.83em 0;
+            font-family: helvetica, arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        }
+        .publication-heading h2 {
+            flex-basis: 100%;
+            margin: 0;
+        }
+        #publication-filter:not([hidden]), .publication-topics {
+            display: contents;
+        }
+        .publication-topics-primary {
+            display: flex;
+            flex: 1;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 3px;
+        }
+        .publication-topics button {
+            padding: 4px 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background: #fff;
+            color: #333;
+            font: inherit;
+            font-size: 10pt;
+            cursor: pointer;
+        }
+        .publication-topics-primary button {
+            padding: 5px;
+        }
+        .publication-topics-secondary {
+            display: flex;
+            flex-basis: 100%;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .publication-topics-secondary button {
+            padding: 3px 6px;
+            font-size: 9pt;
+        }
+        .publication-topics button:hover {
+            background: #f0f3f6;
+        }
+        .publication-topics button[aria-pressed="true"] {
+            border-color: #315c85;
+            background: #315c85;
+            color: #fff;
+        }
+        .publication-topics button:focus-visible {
+            outline: 2px solid #315c85;
+            outline-offset: 2px;
+        }
+        .publication-topic-separator {
+            align-self: center;
+            padding: 0 2px;
+            color: #888;
+            font-size: 20pt;
+            line-height: 1;
+        }
+        .publication-topic-count {
+            font-size: 0.8em;
+            opacity: 0.8;
+        }
+        .publication-topic-icon {
+            width: 1em;
+            height: 1em;
+            margin-right: 4px;
+            vertical-align: -0.15em;
+        }
+        .publication-topics-secondary button:not([aria-pressed="true"]) .publication-topic-icon {
+            color: #999;
+        }
+        .publication-year th {
+            padding: 14px 0 2px;
+            text-align: left;
+            font-size: 16pt;
+            font-weight: 600;
+        }
+        #publications {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 14px;
+        }
+        #publications [hidden] {
+            display: none !important;
+        }
+        #publications td.pub-left {
+            width: 260px;
+            padding: 0 18px 0 0;
+            text-align: center;
+            vertical-align: middle;
+        }
+        #publications td.pub-right {
+            vertical-align: middle;
+        }
+        .pub-link {
+            display: inline-block;
+        }
+        img.pub-thumb {
+            width: 225px;
+            height: 127px;
+            display: block;
+            margin: 0 auto;
+            border: 1px solid #e2e6ea;
+            border-radius: 2px;
+            background: #fff;
+            object-fit: contain;
+        }
+        .pub-kind-marker {
+            font-size: 9.5pt;
+            color: #666;
+            white-space: nowrap;
+        }
+
+        /* News calendar and activity feed */
+        #news-diary-calendar {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) max-content;
+            grid-template-areas: "calendar filters";
+            align-items: start;
+            gap: 8px 12px;
+            margin: 6px 0 10px;
+        }
+        .diary-panel {
+            grid-area: calendar;
+            min-width: 0;
+            border: 1px solid #d0d7de;
+            border-radius: 4px;
+            background: #fff;
+            font-size: 10pt;
+        }
+        .diary-panel-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px 12px;
+            padding: 8px 12px;
+            border-bottom: 1px solid #e5e8ec;
+            background: #fafbfc;
+            font-size: 9.5pt;
+        }
+        .diary-panel-meta {
+            color: #555;
+        }
+        .diary-cal-legend {
+            margin: 0;
+            padding: 8px 12px 0;
+            color: #555;
+            font-size: 9pt;
+            line-height: 1.5;
+        }
+        .diary-cal-shell {
+            padding: 10px 12px;
+        }
+        .diary-cal-board {
+            overflow-x: auto;
+        }
+        .diary-cal-grid {
+            display: inline-flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .diary-month-row {
+            display: grid;
+            grid-template-columns: repeat(var(--week-count, 53), 13px);
+            column-gap: 3px;
+            padding-left: 30px;
+            font-size: 8.5pt;
+            color: #666;
+            height: 15px;
+            line-height: 15px;
+        }
+        .diary-month-row span {
+            white-space: nowrap;
+        }
+        .diary-body-row {
+            display: flex;
+            align-items: stretch;
+            gap: 6px;
+        }
+        .diary-weekday-labels {
+            display: grid;
+            grid-template-rows: repeat(7, 13px);
+            row-gap: 3px;
+            width: 24px;
+            font-size: 8pt;
+            color: #666;
+            line-height: 13px;
+        }
+        .diary-weekday-labels span:nth-child(1) { grid-row: 2; }
+        .diary-weekday-labels span:nth-child(2) { grid-row: 4; }
+        .diary-weekday-labels span:nth-child(3) { grid-row: 6; }
+        .diary-weeks {
+            display: flex;
+            gap: 3px;
+        }
+        .diary-week {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        .diary-day {
+            width: 13px;
+            height: 13px;
+            padding: 0;
+            border: 0;
+            border-radius: 2px;
+            background: #ebedf0;
+            display: block;
+            box-sizing: border-box;
+        }
+        .diary-day.is-padding {
+            visibility: hidden;
+        }
+        .diary-day.is-clickable {
+            cursor: pointer;
+        }
+        .diary-day.is-clickable:hover {
+            outline: 1px solid #315c85;
+            outline-offset: 0;
+        }
+        .diary-day.is-selected {
+            outline: 2px solid #000;
+            outline-offset: -1px;
+        }
+        .diary-year-rail {
+            grid-area: filters;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .diary-month-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 9pt;
+            color: #333;
+            cursor: pointer;
+            margin-bottom: 2px;
+            user-select: none;
+        }
+        .diary-year-btn {
+            padding: 3px 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background: #fff;
+            color: #333;
+            font: inherit;
+            font-size: 9pt;
+            cursor: pointer;
+            text-align: center;
+        }
+        .diary-year-btn:hover {
+            background: #f0f3f6;
+        }
+        .diary-year-btn.is-active {
+            border-color: #315c85;
+            background: #315c85;
+            color: #fff;
+        }
+        .diary-feed {
+            border-top: 1px solid #e5e8ec;
+            max-height: 215px;
+            overflow-y: auto;
+            padding: 4px 12px 6px;
+        }
+        .diary-feed-day {
+            padding: 3px 4px;
+            border-bottom: 1px solid #f0f2f5;
+        }
+        .diary-feed-day:last-child {
+            border-bottom: 0;
+        }
+        .diary-feed-day.is-focused {
+            background: #f4f7fa;
+        }
+        .diary-feed-row {
+            line-height: 1.5;
+            font-size: 10pt;
+            word-break: break-word;
+        }
+        .diary-feed-date {
+            color: #000;
+            white-space: nowrap;
+        }
+        .diary-feed-kind {
+            font-size: 8.5pt;
+            color: #555;
+            margin-right: 2px;
+        }
+        .diary-feed-kind.is-month {
+            color: #315c85;
+            font-weight: 600;
+        }
+        .diary-feed-text {
+            display: inline;
+            border: 0;
+            background: none;
+            padding: 0;
+            margin: 0;
+            font: inherit;
+            color: #222;
+            text-align: left;
+            cursor: pointer;
+        }
+        .diary-feed-text:hover {
+            text-decoration: underline;
+        }
+        .diary-feed-activity {
+            color: #0000ee;
+        }
+        .diary-feed-open {
+            border: 0;
+            background: none;
+            padding: 0;
+            margin-left: 4px;
+            font: inherit;
+            font-size: 9pt;
+            color: #0000ee;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .diary-feed-open:hover {
+            text-decoration: underline;
+        }
+
+        /* Clean minimalist modal for full diary entry */
+        .diary-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1000;
+        }
+        .diary-modal-backdrop[hidden] {
+            display: none;
+        }
+        .diary-modal {
+            background: #fff;
+            color: #000;
+            border: 1px solid #bbb;
+            border-radius: 4px;
+            max-width: 680px;
+            width: 100%;
+            max-height: 82vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+        }
+        .diary-modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            border-bottom: 1px solid #e5e8ec;
+            font-size: 11pt;
+        }
+        .diary-modal-kind {
+            color: #315c85;
+            font-weight: 600;
+        }
+        .diary-modal-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 9.5pt;
+        }
+        .diary-modal-close {
+            border: 0;
+            background: none;
+            padding: 0;
+            font: inherit;
+            color: #333;
+            cursor: pointer;
+        }
+        .diary-modal-close:hover {
+            text-decoration: underline;
+        }
+        .diary-modal-body {
+            padding: 14px 16px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            font-size: 10.5pt;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 780px) {
+            .page-shell, .page-shell > tbody, .page-shell > tbody > tr, .page-shell > tbody > tr > td {
+                display: block;
+                width: 100% !important;
+                box-sizing: border-box;
+            }
+            .page-shell > tbody > tr > td:first-child {
+                display: none;
+            }
+            .profile-header-table, .profile-header-table tbody, .profile-header-table tr, .profile-header-table td {
+                display: block;
+                width: 100% !important;
+            }
+            .profile-header-table td:first-child {
+                margin-bottom: 14px;
+            }
+            #news-diary-calendar {
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-areas: "filters" "calendar";
+            }
+            .diary-year-rail {
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+            #publications, #publications tbody:not([hidden]), #publications tr:not([hidden]), #publications td, #publications th {
+                display: block;
+                width: 100% !important;
+                box-sizing: border-box;
+            }
+            #publications tr {
+                margin-bottom: 14px;
+            }
+            #publications td.pub-left {
+                width: 100% !important;
+                padding-right: 0;
+                text-align: left;
+                margin-bottom: 6px;
+            }
+            img.pub-thumb {
+                margin: 0;
+                max-width: 100%;
+                height: auto;
             }
         }
-    </script>
-
-    <script type="importmap">
-{
-  "imports": {
-    "react/": "https://aistudiocdn.com/react@^19.2.0/",
-    "react": "https://aistudiocdn.com/react@^19.2.0",
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
-    "react-dom": "https://aistudiocdn.com/react-dom@^19.2.0"
-  }
-}
-    </script>
-  <script type="module" crossorigin src="/assets/main-diary-c74b97a106c8.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/main-bYElzBcK.css">
-
-<style id="daily-activity-overlay">
-:root{--heat-5:#1a592e;--heat-6:#104423}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--heat-5:#75e4d0;--heat-6:#a3f0e2}}
-:root[data-theme="dark"]{--heat-5:#75e4d0;--heat-6:#a3f0e2}
-.calendar-activity-legend{margin:0;padding:10px 16px 0;font-size:11px;line-height:1.6;color:var(--text-muted,#768390);overflow-wrap:anywhere}
-</style>
+    </style>
+    <script src="diary-news-data.js" defer></script>
+    <script src="diary-news-calendar.js" defer></script>
+    <script src="publication-topics-data.js" defer></script>
+    <script src="publication-filter.js" defer></script>
 </head>
-<body class="min-h-screen antialiased selection:bg-[#9bb9d6]/40 selection:text-stone-900">
-    <div style="display: none !important;">
-        <span id="vercount_value_site_pv"></span>
-        <span id="vercount_value_site_uv"></span>
-    </div>
-    <div id="root"></div>
+<body>
+<table class="page-shell" border="0" width="1100px" align="center"><tbody><tr><td></td><td valign="top">
+        <br>
+        <table class="profile-header-table" style="font-size: 11pt;" border="0" width="100%">
+            <tbody><tr>
+                <td width="50%">
+                    <img width="250" src="./index_files/profile.jpg" alt="Jiang Yaogeng (姜尧耕)" border="0">
+                </td>
+                <td>
+                    <font face="helvetica, arial, sans-serif" size="6">
+                        <b>Jiang Yaogeng (姜尧耕)</b><br><br>
+                    </font>
+                    <font face="helvetica, arial, sans-serif" size="4">
+                        Undergraduate, Applied Physics (Biophysics)<br>
+                        Shanghai Jiao Tong University<br>
+                        Shanghai, China<br><br>
+                        y.g.jiang@sjtu.edu.cn<br>
+                        [<a href="https://github.com/y-g-jiang" target="_blank" rel="noopener noreferrer">GitHub</a>]
+                        [<a href="https://space.bilibili.com/1360082724" target="_blank" rel="noopener noreferrer">Bilibili</a>]
+                        [<a href="https://www.zhihu.com/people/an-ling-91" target="_blank" rel="noopener noreferrer">Zhihu</a>]<br>
+                        [<a href="https://y-g-jiang.github.io/JO.html" target="_blank" rel="noopener noreferrer">Jiangtherapee Online</a>]
+                        [<a href="./diary/datajiang.html" target="_blank" rel="noopener noreferrer">Daily Log</a>]<br>
+                        <span style="font-size: 10pt; color: #555;">WeChat: 18526239392 &nbsp;&middot;&nbsp; QQ: 1480125676</span><br>
+                    </font>
+                </td>
+            </tr>
+        </tbody></table>
+
+        <p></p><hr size="2" align="left" noshade=""><p>
+
+        <font face="helvetica, arial, sans-serif">
+        本科三年级在读，生物物理方向。做过科学计算、CIS/ISP 分析与优化、色彩管理和音乐生成方面的工作。开发并维护 Jiangtherapee 数年，深入研究、适配和改进了诸多测量规范；JLF-徕卡端到端 ISP 仿真模型的建构和训练（26.12，计划27.1发布）；给出初级修正后的首个高色深神经超分（26.3-9，<a class="profile-reference" href="https://www.bilibili.com/video/BV1pgam69EKv" target="_blank" rel="noopener noreferrer" aria-label="高色深多帧超分辨率视频（新窗口打开）" title="高色深多帧超分辨率视频（新窗口打开）"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3h7v7M21 3 11 13M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5" /></svg></a>）；发表首个索尼 cRAW HQ 解码器、完善 ticoraw，即目前 LibRaw 中的实现（26.7，<a class="profile-reference" href="https://github.com/LibRaw/LibRaw" target="_blank" rel="noopener noreferrer" aria-label="LibRaw 源码（新窗口打开）" title="LibRaw 源码（新窗口打开）"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3h7v7M21 3 11 13M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5" /></svg></a>）；大力推广 Wolfram Mathematica，任前站长；发现并修正尼康暗部程序错误，相关工作被全球媒体广泛报道（26.2，<a class="profile-reference" href="https://www.bing.com/search?q=jiangtherapee+z8" target="_blank" rel="noopener noreferrer" aria-label="尼康暗部程序错误相关报道（新窗口打开）" title="尼康暗部程序错误相关报道（新窗口打开）"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3h7v7M21 3 11 13M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5" /></svg></a>）；建立了暗部偏色与色度分析之间的联系，解决 NEV 黑场跳变以及截码值的反推问题（25.7、26.10）；完成 2*2OCL 的中复杂度建模的景深改变网络，为多镜头迁移训练提供了可能；17u 的破解及给出一种跨帧收束早于解码的极低伪影风险的双帧高动态范围合成方案（26.9-10，<a class="profile-reference" href="https://www.bilibili.com/video/BV1aNHv6GE83" target="_blank" rel="noopener noreferrer" aria-label="17u 与双帧高动态范围合成方案视频（新窗口打开）" title="17u 与双帧高动态范围合成方案视频（新窗口打开）"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3h7v7M21 3 11 13M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5" /></svg></a>）；2021 吧表设计。承接过一些摄制任务。目前主要研究录音建模还原、ROS 视觉控制、多步 refusion。<br><br>
+
+        <h3>Education</h3>
+        <div class="exp-list">
+            <b>2024.9 ~</b>: 上海交通大学 应用物理<br>
+            <b>2018.9 – 2024.6</b>: 天津市第一中学 理科创新型人才实验班<br>
+        </div>
+
+        <h3>Experience &amp; Awards</h3>
+        <div class="exp-list">
+            上海交通大学 致远荣誉奖学金<br>
+            帕格尼尼 影像总监 (2024~)<br>
+            上海交通大学 学生民乐团 (2024~)<br>
+            盛时表行 (2021~2023)<br>
+            物竞/高联 &middot; 39+40/40？ 省一 (2023–2024)<br>
+            天津市第一中学 &middot; 校长杯 冠军/最佳门将 (2023)<br>
+            上海交通大学 &middot; 第50届运动会 冠军/最佳门将/FMVP (2024)<br>
+        </div>
+
+        </p><hr size="2" align="left" noshade="">
+
+        <h3>News <span class="section-sub">(日记与活动 &middot; <a href="./diary/datajiang.html" target="_blank" rel="noopener noreferrer">完整时间轴</a>)</span></h3>
+        <div id="news-diary-calendar"></div>
+
+        </p><hr size="2" align="left" noshade="">
+
+        <div class="publication-heading">
+            <h2>Publications</h2>
+            <div id="publication-filter" hidden>
+                <div class="publication-topics" role="group" aria-label="Filter publications by topic"></div>
+            </div>
+        </div>
+        <font face="helvetica, arial, sans-serif">
+            <table id="publications" cellspacing="15">
+                <tbody data-year="2026">
+                <tr class="publication-year">
+                    <th colspan="2" scope="rowgroup">2026</th>
+                </tr>
+                <tr data-pub-id="soft-to-leica">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://www.bilibili.com/video/BV178yezdE1h" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/videos/BV178yezdE1h.webp" alt="我开源了【真】【徕卡】！" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>Jiangtherapee-To-Leica 开源徕卡一瞬</b></span><br>
+                        <span style="font-size: 10pt;">
+本地运行的徕卡风格修图与 RAW 显影工具<br>Open-source software, 2026.11.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/2107469806102373143" target="_blank" rel="noopener noreferrer">Article</a>]</span> <span class="pub-link">[<a href="https://github.com/y-g-jiang/Jiangtherapee-To-Leica" target="_blank" rel="noopener noreferrer">GitHub</a>]</span> <span class="pub-link">[<a href="https://www.bilibili.com/video/BV178yezdE1h" target="_blank" rel="noopener noreferrer">Video</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-res-0">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/2049616049604244194" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-res-0.webp" alt="关于色彩位深/bit数" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>关于色彩位深/bit数</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 光电分析与图像处理, 2026.6.15.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/2049616049604244194" target="_blank" rel="noopener noreferrer">Article</a>]</span> <span class="pub-link">[<a href="https://www.bilibili.com/video/BV1S24n61EXZ/" title="相机史诗级智商税！色彩位深/bit数 · 2026.11.7" target="_blank" rel="noopener noreferrer">Video</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="paper-sadps-2026">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://cdn.jsdelivr.net/gh/y-g-jiang/paper_SADPS-RAW@main/BELOWZERO-%E5%A7%9C%E5%B0%A7%E8%80%95-v1%281%29.pdf" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/papers/2026-sadps.webp" alt="面向下限删失 RAW 图像的空间自适应条件读出抽样（水）" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>面向下限删失 RAW 图像的空间自适应条件读出抽样（水）</b></span><br>
+                        <span style="font-size: 10pt;">
+<i>Below Zero: Spatially Adaptive Conditional Readout Sampling for Lower-Censored RAW Images</i><br>Yaogeng Jiang (姜尧耕)<br>Preprint, 2026.10.<br><span class="pub-link">[<a href="https://cdn.jsdelivr.net/gh/y-g-jiang/paper_SADPS-RAW@main/BELOWZERO-%E5%A7%9C%E5%B0%A7%E8%80%95-v1%281%29.pdf" target="_blank" rel="noopener noreferrer">Paper (PDF)</a>]</span> <span class="pub-link">[<a href="https://github.com/y-g-jiang/paper_SADPS-RAW" target="_blank" rel="noopener noreferrer">GitHub</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="app-jo">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://y-g-jiang.github.io/JO.html" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/app-jo.webp" alt="Jiangtherapee Online (JO) — 历史最佳图像全平台解码分析器" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>Jiangtherapee Online (JO) — 历史最佳图像全平台解码分析器</b></span><br>
+                        <span style="font-size: 10pt;">
+RAW 解码、黑电平校正、信噪比 / PTC / 动态范围 / 色彩与 MTF(SFR) 全栈交互式分析平台，含 10 篇完全教程<br>Interactive Web Application, 2025–2026.<br><span class="pub-link">[<a href="https://y-g-jiang.github.io/JO.html" target="_blank" rel="noopener noreferrer">Web App</a>]</span> <span class="pub-link">[<a href="https://www.zhihu.com/column/c_2005021371357496002" target="_blank" rel="noopener noreferrer">Zhihu Column</a>]</span> <span class="pub-link">[<a href="https://y-g-jiang.github.io/JOindex.html" target="_blank" rel="noopener noreferrer">Intro</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="video-BV1u9HA6JEzK">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://www.bilibili.com/video/BV1u9HA6JEzK/" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/videos/BV1u9HA6JEzK.webp" alt="完全解决!全面拯救华为睿影Z10|&quot;假RAW&quot;[实力]与[问题]" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>完全解决!全面拯救华为睿影Z10|&quot;假RAW&quot;[实力]与[问题]</b></span><br>
+                        <span style="font-size: 10pt;">
+Bilibili Video (BV1u9HA6JEzK), 2026.10.24.<br><span class="pub-link">[<a href="https://www.bilibili.com/video/BV1u9HA6JEzK/" target="_blank" rel="noopener noreferrer">Video</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="video-BV1aNHv6GE83">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://www.bilibili.com/video/BV1aNHv6GE83/" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/videos/BV1aNHv6GE83.webp" alt="被糟蹋的手机影像, 微单的终极父亲! 看小米17Ultra如何干碎百万飞思" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>被糟蹋的手机影像, 微单的终极父亲! 看小米17Ultra如何干碎百万飞思</b></span><br>
+                        <span style="font-size: 10pt;">
+Bilibili Video (BV1aNHv6GE83), 2026.10.3.<br><span class="pub-link">[<a href="https://www.bilibili.com/video/BV1aNHv6GE83/" target="_blank" rel="noopener noreferrer">Video</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="video-BV1pgam69EKv">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://www.bilibili.com/video/BV1pgam69EKv/" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/videos/BV1pgam69EKv.webp" alt="这™才叫计算摄影|JSR 16bitRAW超分摇摇乐全球首发" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>这™才叫计算摄影|JSR 16bitRAW超分摇摇乐全球首发</b></span><br>
+                        <span style="font-size: 10pt;">
+Bilibili Video (BV1pgam69EKv), 2026.10.2.<br><span class="pub-link">[<a href="https://www.bilibili.com/video/BV1pgam69EKv/" target="_blank" rel="noopener noreferrer">Video</a>]</span> <span class="pub-link">[<a href="https://github.com/y-g-jiang/Jiangtherapee-Super-Resolution-World-Best" target="_blank" rel="noopener noreferrer">GitHub</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="paper-blacklevel-2026">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://cdn.jsdelivr.net/gh/y-g-jiang/Video-RAW-Black-Level-Correction-Net@db20e6253ca3850a743d90f465536129ec2779d6/BlackLevel-%E5%A7%9C%E5%B0%A7%E8%80%95-v1.pdf" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/papers/2026-blacklevel.webp" alt="Black-Level Estimation from Native Pixel Evidence for Temporally Stable RAW Correction" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>Black-Level Estimation from Native Pixel Evidence for Temporally Stable RAW Correction</b></span><br>
+                        <span style="font-size: 10pt;">
+Yaogeng Jiang (姜尧耕)<br>Preprint, 2026.9.<br><span class="pub-link">[<a href="https://cdn.jsdelivr.net/gh/y-g-jiang/Video-RAW-Black-Level-Correction-Net@db20e6253ca3850a743d90f465536129ec2779d6/BlackLevel-%E5%A7%9C%E5%B0%A7%E8%80%95-v1.pdf" target="_blank" rel="noopener noreferrer">Paper (PDF)</a>]</span> <span class="pub-link">[<a href="https://github.com/y-g-jiang/Video-RAW-Black-Level-Correction-Net" target="_blank" rel="noopener noreferrer">GitHub</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="video-BV15u8m6qExS">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://www.bilibili.com/video/BV15u8m6qExS/" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/videos/BV15u8m6qExS.webp" alt="a7r6低感超越中画幅？你真的看懂动态范围了吗|小白向第一期" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>a7r6低感超越中画幅？你真的看懂动态范围了吗|小白向第一期</b></span><br>
+                        <span style="font-size: 10pt;">
+Bilibili Video (BV15u8m6qExS), 2026.8.22.<br><span class="pub-link">[<a href="https://www.bilibili.com/video/BV15u8m6qExS/" target="_blank" rel="noopener noreferrer">Video</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="video-BV17igh6LEt7">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://www.bilibili.com/video/BV17igh6LEt7/" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/videos/BV17igh6LEt7.webp" alt="一觉醒来索尼发布了a7r6 16bit raw" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>一觉醒来索尼发布了a7r6 16bit raw</b></span><br>
+                        <span style="font-size: 10pt;">
+Bilibili Video (BV17igh6LEt7), 2026.7.24.<br><span class="pub-link">[<a href="https://www.bilibili.com/video/BV17igh6LEt7/" target="_blank" rel="noopener noreferrer">Video</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="paper-lossrio-2026">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="./papers/lossrio-v8.1.pdf" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/papers/2026-lossrio.webp" alt="输出位深相关的图像低阶信号统计" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>输出位深相关的图像低阶信号统计</b></span><br>
+                        <span style="font-size: 10pt;">
+<i>Dynamic Range and Low-Order Phase Statistics of Direct, Two-Stage, and Periodic Companding Quantization under Gaussian Read Noise</i><br>Yaogeng Jiang (姜尧耕) · 信噪比、量化相位与近黑行为<br>Preprint, 2026.6.<br><span class="pub-link">[<a href="./papers/lossrio-v8.1.pdf" target="_blank" rel="noopener noreferrer">Paper (PDF)</a>]</span> <span class="pub-link">[<a href="https://github.com/y-g-jiang/paper_LOSSRIO" target="_blank" rel="noopener noreferrer">GitHub</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="app-joa">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://y-g-jiang.github.io/JOA.html" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/app-joa.webp" alt="Jiangtherapee Online Audio (JOA)" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>Jiangtherapee Online Audio (JOA)</b></span><br>
+                        <span style="font-size: 10pt;">
+实景模拟混音平台<br>Interactive Web Application, 2026.6.<br><span class="pub-link">[<a href="https://y-g-jiang.github.io/JOA.html" target="_blank" rel="noopener noreferrer">Web App</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="app-plt">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://y-g-jiang.github.io/PLT.html" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/app-plt.webp" alt="低位深可接受ISO表 (PLT)" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>低位深可接受ISO表 (PLT)</b></span><br>
+                        <span style="font-size: 10pt;">
+量化位深与可接受 ISO 阈值交互式对照工具<br>Interactive Web Application, 2026.6.<br><span class="pub-link">[<a href="https://y-g-jiang.github.io/PLT.html" target="_blank" rel="noopener noreferrer">Web App</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-res-1">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/2047141741439067064" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-res-1.webp" alt="DPR人像色卡重大问题与本不存在的偏绿" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>DPR人像色卡重大问题与本不存在的偏绿</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 光电分析与图像处理, 2026.6.8.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/2047141741439067064" target="_blank" rel="noopener noreferrer">Article</a>]</span> <span class="pub-link">[<a href="https://github.com/y-g-jiang/paper-DPRFP" target="_blank" rel="noopener noreferrer">GitHub</a>]</span> <span class="pub-link">[<a href="https://www.bilibili.com/video/BV12WEu6pEeE/" title="超巨失误！DPR人像色卡与本不存在的偏绿受害者 · 2026.6.8" target="_blank" rel="noopener noreferrer">Video</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="video-BV14dLE6rEQm">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://www.bilibili.com/video/BV14dLE6rEQm/" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/videos/BV14dLE6rEQm.webp" alt="【小白向】gfx100 16bit纯智商税？使用JO模拟一切相机的显色和噪声" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>【小白向】gfx100 16bit纯智商税？使用JO模拟一切相机的显色和噪声</b></span><br>
+                        <span style="font-size: 10pt;">
+Bilibili Video (BV14dLE6rEQm), 2026.5.17.<br><span class="pub-link">[<a href="https://www.bilibili.com/video/BV14dLE6rEQm/" target="_blank" rel="noopener noreferrer">Video</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="jo-tut-0">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/2038901536626041517" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/jo-tut-0.webp" alt="Jiangtherapee教程-9|理想高光谱噪声模型测试图-ideal image" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>Jiangtherapee教程-9|理想高光谱噪声模型测试图-ideal image</b></span><br>
+                        <span style="font-size: 10pt;">
+Jiangtherapee Online 完全教程 · Zhihu, 2026.5.17.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/2038901536626041517" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="video-BV1ceL36CEQy">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://www.bilibili.com/video/BV1ceL36CEQy/" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/videos/BV1ceL36CEQy.webp" alt="adobe解16bit raw 奇妙偏灰问题 初步解决" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>adobe解16bit raw 奇妙偏灰问题 初步解决</b></span><br>
+                        <span style="font-size: 10pt;">
+Bilibili Video (BV1ceL36CEQy), 2026.5.16.<br><span class="pub-link">[<a href="https://www.bilibili.com/video/BV1ceL36CEQy/" target="_blank" rel="noopener noreferrer">Video</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-res-2">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://www.zhihu.com/question/300139587/answer/2038319263958741552" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-res-2.webp" alt="100GM歪轴仿真报告" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>100GM歪轴仿真报告</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 光电分析与图像处理, 2026.5.14.<br><span class="pub-link">[<a href="https://www.zhihu.com/question/300139587/answer/2038319263958741552" target="_blank" rel="noopener noreferrer">Article</a>]</span> <span class="pub-link">[<a href="https://www.bilibili.com/video/BV1yv5X6FEEW/" title="如何检测歪轴|100GM重力大歪轴/模拟 · 2026.5.14" target="_blank" rel="noopener noreferrer">Video</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="jo-tut-3">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/2007490434453226458" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/jo-tut-3.webp" alt="Jiangtherapee教程-7|调色-PS Mode" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>Jiangtherapee教程-7|调色-PS Mode</b></span><br>
+                        <span style="font-size: 10pt;">
+Jiangtherapee Online 完全教程 · Zhihu, 2026.3.13.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/2007490434453226458" target="_blank" rel="noopener noreferrer">Article</a>]</span> <span class="pub-link">[<a href="https://www.bilibili.com/video/BV1GLRkByEyk/" title="让索尼RAW用上富士滤镜|使用Jiangtherapee PSMode进行LUT套用|如何进行色域转换？ · 2026.5.5" target="_blank" rel="noopener noreferrer">Video</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-res-3">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/2034514120402322384" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-res-3.webp" alt="这里才有镜头的真正偏色|数据站、测量办法及raw色彩处理简述" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>这里才有镜头的真正偏色|数据站、测量办法及raw色彩处理简述</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 光电分析与图像处理, 2026.5.4.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/2034514120402322384" target="_blank" rel="noopener noreferrer">Article</a>]</span> <span class="pub-link">[<a href="https://www.bilibili.com/video/BV1EeRiBMEmv/" title="这里才有镜头的真正偏色|数据站、测量办法及raw色彩处理简述 · 2026.5.4" target="_blank" rel="noopener noreferrer">Video</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="video-BV1NNoQBcEMb">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://www.bilibili.com/video/BV1NNoQBcEMb/" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/videos/BV1NNoQBcEMb.webp" alt="如何测量MTF：果亦奇和家硕错在哪里？" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>如何测量MTF：果亦奇和家硕错在哪里？</b></span><br>
+                        <span style="font-size: 10pt;">
+Bilibili Video (BV1NNoQBcEMb), 2026.4.25.<br><span class="pub-link">[<a href="https://www.bilibili.com/video/BV1NNoQBcEMb/" target="_blank" rel="noopener noreferrer">Video</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-rec-0">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/2030701424057782589" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-rec-0.webp" alt="古典录制指南选译增补 姜译/批版 第10章 环绕声技术" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>古典录制指南选译增补 姜译/批版 第10章 环绕声技术</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 录音探索与时域信号处理, 2026.4.23.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/2030701424057782589" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-rec-1">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/2030699798135821702" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-rec-1.webp" alt="古典录音选译增补 姜译/批版 第 9 章 补点麦" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>古典录音选译增补 姜译/批版 第 9 章 补点麦</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 录音探索与时域信号处理, 2026.4.22.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/2030699798135821702" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-res-4">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/2030015102049628305" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-res-4.webp" alt="填充率、有效MTF与低信噪比下的OCR识别表现" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>填充率、有效MTF与低信噪比下的OCR识别表现</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 光电分析与图像处理, 2026.4.21.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/2030015102049628305" target="_blank" rel="noopener noreferrer">Article</a>]</span> <span class="pub-link">[<a href="https://github.com/y-g-jiang/OCReffectiveMTF" target="_blank" rel="noopener noreferrer">GitHub</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-rec-2">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/2030254519314020034" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-rec-2.webp" alt="古典录音选译增补 姜译/批版 第 8 章 Decca Tree" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>古典录音选译增补 姜译/批版 第 8 章 Decca Tree</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 录音探索与时域信号处理, 2026.4.21.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/2030254519314020034" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-res-5">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/2029961578565645325" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-res-5.webp" alt="对解码的启发：Slope based与SNR based DR之间的关系、测量取舍（静态测试）" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>对解码的启发：Slope based与SNR based DR之间的关系、测量取舍（静态测试）</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 光电分析与图像处理, 2026.4.20.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/2029961578565645325" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-rec-3">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/2026300425415012946" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-rec-3.webp" alt="古典录音选译增补 姜译/批版 第7章 带钢琴伴奏的独奏乐器" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>古典录音选译增补 姜译/批版 第7章 带钢琴伴奏的独奏乐器</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 录音探索与时域信号处理, 2026.4.10.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/2026300425415012946" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-rec-4">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/2025551448239354104" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-rec-4.webp" alt="古典录音选译增补 姜译/批版 第6章 人声：独唱与伴奏" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>古典录音选译增补 姜译/批版 第6章 人声：独唱与伴奏</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 录音探索与时域信号处理, 2026.4.8.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/2025551448239354104" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-rec-5">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/2025170374195692884" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-rec-5.webp" alt="古典录音选译增补 姜译/批版 第 5 章 钢琴" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>古典录音选译增补 姜译/批版 第 5 章 钢琴</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 录音探索与时域信号处理, 2026.4.7.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/2025170374195692884" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-rec-6">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/2025158481599021670" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-rec-6.webp" alt="古典录音选译增补 姜译/批版 第 4 章 独奏乐器" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>古典录音选译增补 姜译/批版 第 4 章 独奏乐器</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 录音探索与时域信号处理, 2026.4.7.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/2025158481599021670" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-rec-7">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/2024584242286338928" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-rec-7.webp" alt="古典录音选译增补 姜译/批版 第 3 章 基础双麦克风立体声技术" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>古典录音选译增补 姜译/批版 第 3 章 基础双麦克风立体声技术</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 录音探索与时域信号处理, 2026.4.6.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/2024584242286338928" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-rec-8">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/2024360777709024522" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-rec-8.webp" alt="古典录音选译增补 姜译/批版 第 2 章 录音棚技术与外景录音工作" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>古典录音选译增补 姜译/批版 第 2 章 录音棚技术与外景录音工作</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 录音探索与时域信号处理, 2026.4.5.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/2024360777709024522" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-rec-9">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/2024346913399382963" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-rec-9.webp" alt="古典录音选译增补 姜译/批版 第 1 章 声学与录音场地" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>古典录音选译增补 姜译/批版 第 1 章 声学与录音场地</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 录音探索与时域信号处理, 2026.4.5.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/2024346913399382963" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-rec-10">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/2024345745495441982" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-rec-10.webp" alt="古典录音选译增补 姜译/批版 第P章 术语及拾音系统、声学的简单基础知识" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>古典录音选译增补 姜译/批版 第P章 术语及拾音系统、声学的简单基础知识</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 录音探索与时域信号处理, 2026.4.5.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/2024345745495441982" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="jo-tut-1">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/2021331552479486470" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/jo-tut-1.webp" alt="Jiangtherapee教程-8|MTF测量-SFR Mode" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>Jiangtherapee教程-8|MTF测量-SFR Mode</b></span><br>
+                        <span style="font-size: 10pt;">
+Jiangtherapee Online 完全教程 · Zhihu, 2026.4.2.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/2021331552479486470" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="jo-tut-2">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/2023082272362865443" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/jo-tut-2.webp" alt="Jiangtherapee教程-0|配套基础知识" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>Jiangtherapee教程-0|配套基础知识</b></span><br>
+                        <span style="font-size: 10pt;">
+Jiangtherapee Online 完全教程 · Zhihu, 2026.4.2.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/2023082272362865443" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="jo-tut-5">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/2005321821461963571" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/jo-tut-5.webp" alt="Jiangtherapee教程-5|动态范围测量办法snr-based/DR Lab" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>Jiangtherapee教程-5|动态范围测量办法snr-based/DR Lab</b></span><br>
+                        <span style="font-size: 10pt;">
+Jiangtherapee Online 完全教程 · Zhihu, 2026.2.12.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/2005321821461963571" target="_blank" rel="noopener noreferrer">Article</a>]</span> <span class="pub-link">[<a href="https://www.bilibili.com/video/BV1EHAPzvENX/" title="轻松测量动态范围至最高精度|JiangtherapeeOnline · 2026.3.21" target="_blank" rel="noopener noreferrer">Video</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="video-BV1zzfyB6E8P">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://www.bilibili.com/video/BV1zzfyB6E8P/" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/videos/BV1zzfyB6E8P.webp" alt="为何尼康动态范围总垫底？ 拯救尼康黑白改机！" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>为何尼康动态范围总垫底？ 拯救尼康黑白改机！</b></span><br>
+                        <span style="font-size: 10pt;">
+Bilibili Video (BV1zzfyB6E8P), 2026.2.24.<br><span class="pub-link">[<a href="https://www.bilibili.com/video/BV1zzfyB6E8P/" target="_blank" rel="noopener noreferrer">Video</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-res-6">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/2005675970913391221" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-res-6.webp" alt="一键拯救Z8 iso64【虚高】噪声|iso64/100之争" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>一键拯救Z8 iso64【虚高】噪声|iso64/100之争</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 光电分析与图像处理, 2026.2.12.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/2005675970913391221" target="_blank" rel="noopener noreferrer">Article</a>]</span> <span class="pub-link">[<a href="https://www.bilibili.com/video/BV1NFZyB5Etn/" title="姜圣拯救Z8|一键消除尼康iso64程序错误|谈论iso64/100 · 2026.2.17" target="_blank" rel="noopener noreferrer">Video</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="jo-tut-4">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/2006696456782906017" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/jo-tut-4.webp" alt="Jiangtherapee教程-6|色彩面板/ColorLab" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>Jiangtherapee教程-6|色彩面板/ColorLab</b></span><br>
+                        <span style="font-size: 10pt;">
+Jiangtherapee Online 完全教程 · Zhihu, 2026.2.16.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/2006696456782906017" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="jo-tut-8">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/2001361388094919587" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/jo-tut-8.webp" alt="Jiangtherapee教程-2|校正黑电平/编译16bit DNG" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>Jiangtherapee教程-2|校正黑电平/编译16bit DNG</b></span><br>
+                        <span style="font-size: 10pt;">
+Jiangtherapee Online 完全教程 · Zhihu, 2026.2.1.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/2001361388094919587" target="_blank" rel="noopener noreferrer">Article</a>]</span> <span class="pub-link">[<a href="https://www.bilibili.com/video/BV1LqZuBwEhZ/" title="随意导出DNG！线上一键让ps打开a7m5 RAW|Jiangtherapee Online · 2026.2.16" target="_blank" rel="noopener noreferrer">Video</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="jo-tut-6">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/2001377654193016918" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/jo-tut-6.webp" alt="Jiangtherapee教程-4|StackLab" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>Jiangtherapee教程-4|StackLab</b></span><br>
+                        <span style="font-size: 10pt;">
+Jiangtherapee Online 完全教程 · Zhihu, 2026.2.11.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/2001377654193016918" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-res-7">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/2002418888797864365" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-res-7.webp" alt="这才是真正的MTF：从SFR测量流程到一般像差表述" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>这才是真正的MTF：从SFR测量流程到一般像差表述</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 光电分析与图像处理, 2026.2.3.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/2002418888797864365" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="jo-tut-7">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/2001361337427714381" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/jo-tut-7.webp" alt="Jiangtherapee教程-3|RAW的最简单数据分析：信噪比/频谱变换/直方图/彩噪分析/量化分析" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>Jiangtherapee教程-3|RAW的最简单数据分析：信噪比/频谱变换/直方图/彩噪分析/量化分析</b></span><br>
+                        <span style="font-size: 10pt;">
+Jiangtherapee Online 完全教程 · Zhihu, 2026.2.1.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/2001361337427714381" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="jo-tut-9">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/1997771034473019336" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/jo-tut-9.webp" alt="Jiangtherapee教程-1|RAW基本操作：渲染RAW" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>Jiangtherapee教程-1|RAW基本操作：渲染RAW</b></span><br>
+                        <span style="font-size: 10pt;">
+Jiangtherapee Online 完全教程 · Zhihu, 2026.2.1.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/1997771034473019336" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                </tbody>
+                <tbody data-year="2025">
+                <tr class="publication-year">
+                    <th colspan="2" scope="rowgroup">2025</th>
+                </tr>
+                <tr data-pub-id="paper-iiarptc-2025">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://cdn.jsdelivr.net/gh/y-g-jiang/paper_IIARPTC@main/IIARPTC-%E5%A7%9C%E5%B0%A7%E8%80%95-main-v5.pdf" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/papers/2025-iiarptc.webp" alt="ISP仿射重量化对光子转移特性及感知质量的影响与抑制策略" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>ISP仿射重量化对光子转移特性及感知质量的影响与抑制策略</b></span><br>
+                        <span style="font-size: 10pt;">
+Yaogeng Jiang (姜尧耕) · prescaling机制探索，黑电平矫正改善暗部偏色办法的提出，仿射量化对PTC弯曲、相位及DR测量的影响，量化漂移感知结果<br>Preprint, 2025.12.<br><span class="pub-link">[<a href="https://cdn.jsdelivr.net/gh/y-g-jiang/paper_IIARPTC@main/IIARPTC-%E5%A7%9C%E5%B0%A7%E8%80%95-main-v5.pdf" target="_blank" rel="noopener noreferrer">Paper (PDF)</a>]</span> <span class="pub-link">[<a href="https://github.com/y-g-jiang/paper_IIARPTC" target="_blank" rel="noopener noreferrer">GitHub</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-res-8">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/1985868809081468629" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-res-8.webp" alt="对动态范围定义的反思随笔|Foveon X3 DR究竟应当如何计算？" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>对动态范围定义的反思随笔|Foveon X3 DR究竟应当如何计算？</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 光电分析与图像处理, 2025.12.20.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/1985868809081468629" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-res-9">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/1985521416033038761" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-res-9.webp" alt="一种改进的四平面图像处理器SFR(MTF)测算办法" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>一种改进的四平面图像处理器SFR(MTF)测算办法</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 光电分析与图像处理, 2025.12.19.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/1985521416033038761" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-res-10">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/1985034632740246999" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-res-10.webp" alt="我破译了索尼微单的拙劣降噪" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>我破译了索尼微单的拙劣降噪</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 光电分析与图像处理, 2025.12.17.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/1985034632740246999" target="_blank" rel="noopener noreferrer">Article</a>]</span> <span class="pub-link">[<a href="https://www.bilibili.com/video/BV1GhBsBXEUu/" title="我破译了索尼微单的拙劣降噪 · 2025.12.17" target="_blank" rel="noopener noreferrer">Video</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-res-11">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/1983553924079314926" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-res-11.webp" alt="ISP降噪期望反推导论: 高维白噪DC衰减分析 附A7M5、R63降噪反推案例" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>ISP降噪期望反推导论: 高维白噪DC衰减分析 附A7M5、R63降噪反推案例</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 光电分析与图像处理, 2025.12.13.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/1983553924079314926" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-res-12">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/1981430206884501281" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-res-12.webp" alt="索尼说话！A7M5狂野降噪，动态范围超越中幅" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>索尼说话！A7M5狂野降噪，动态范围超越中幅</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 光电分析与图像处理, 2025.12.8.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/1981430206884501281" target="_blank" rel="noopener noreferrer">Article</a>]</span> <span class="pub-link">[<a href="https://www.bilibili.com/video/BV1hi2yB8EQw/" title="索尼说话！A7M5狂野降噪，动态范围超越中幅！ · 2025.12.8" target="_blank" rel="noopener noreferrer">Video</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-res-13">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/1978316120462230701" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-res-13.webp" alt="关于实用DR测量流程的一些细节讨论" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>关于实用DR测量流程的一些细节讨论</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 光电分析与图像处理, 2025.11.29.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/1978316120462230701" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-res-14">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/1974868354264224487" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-res-14.webp" alt="再无争议！|全网最权威的关于A7R3和Z72的一切" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>再无争议！|全网最权威的关于A7R3和Z72的一切</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 光电分析与图像处理, 2025.11.19.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/1974868354264224487" target="_blank" rel="noopener noreferrer">Article</a>]</span> <span class="pub-link">[<a href="https://www.bilibili.com/video/BV1yzyABbEW2/" title="再无争议：A7R3&amp;Z72画质最佳综述 · 2025.11.19" target="_blank" rel="noopener noreferrer">Video</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="app-dcbl-cbld">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://y-g-jiang.github.io/DCBL.html" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/app-dcbl-cbld.webp" alt="CIS暗部偏色矫正软件及相机黑电平数据库 (DCBL / CBLD)" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>CIS暗部偏色矫正软件及相机黑电平数据库 (DCBL / CBLD)</b></span><br>
+                        <span style="font-size: 10pt;">
+首次发现低bit系统暗部偏色的成因，提出理论精度极高的整数渲染管线下解决办法，配套相机黑电平数据库网页<br>Project &amp; Database, 2025.10.<br><span class="pub-link">[<a href="https://y-g-jiang.github.io/DCBL.html" target="_blank" rel="noopener noreferrer">Docs</a>]</span> <span class="pub-link">[<a href="https://y-g-jiang.github.io/CBLD.html" target="_blank" rel="noopener noreferrer">CBLD Database</a>]</span> <span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/1969949100293220072" title="CIS噪声致偏色矫正办法 · 2024.8.31" target="_blank" rel="noopener noreferrer">Article</a>]</span> <span class="pub-link">[<a href="https://www.bilibili.com/video/BV1LyCeBYEze/" title="我解决了【暗部偏色】 · 2025.11.17" target="_blank" rel="noopener noreferrer">Video</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="app-xjzs">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://y-g-jiang.github.io/XJZS.html" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/app-xjzs.webp" alt="彩色噪声可视化算法 (XJZS)" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>彩色噪声可视化算法 (XJZS)</b></span><br>
+                        <span style="font-size: 10pt;">
+建议以暗色模式打开<br>Interactive Web Application, 2025.11.<br><span class="pub-link">[<a href="https://y-g-jiang.github.io/XJZS.html" target="_blank" rel="noopener noreferrer">Web App</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="app-ccgv-jtjs">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://y-g-jiang.github.io/CCGVindex.html" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/app-ccgv-jtjs.webp" alt="相机24色卡下二光色域数据库及镜头机身全系统显色模拟器 (CCGV / JTJS)" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>相机24色卡下二光色域数据库及镜头机身全系统显色模拟器 (CCGV / JTJS)</b></span><br>
+                        <span style="font-size: 10pt;">
+首个以科学形式标定的实用相机 RAW 色域（Adobe 色域及 IECMF）数据库，以及一站式机身 CMF / 镜头缺陷色卡模拟系统<br>Database &amp; Simulator, 2025.10.<br><span class="pub-link">[<a href="https://y-g-jiang.github.io/CCGVindex.html" target="_blank" rel="noopener noreferrer">Docs</a>]</span> <span class="pub-link">[<a href="https://y-g-jiang.github.io/CCGV.html" target="_blank" rel="noopener noreferrer">CCGV Database</a>]</span> <span class="pub-link">[<a href="https://y-g-jiang.github.io/JTJS.html" target="_blank" rel="noopener noreferrer">JTJS Simulator</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-res-15">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/1964129715292996682" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-res-15.webp" alt="这才是真正的色彩科学(下)：从零到正确渲染DNG" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>这才是真正的色彩科学(下)：从零到正确渲染DNG</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 光电分析与图像处理, 2025.10.21.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/1964129715292996682" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="video-BV13asPz5EHA">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://www.bilibili.com/video/BV13asPz5EHA/" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/videos/BV13asPz5EHA.webp" alt="上海交通大学艺术团《春华秋实》" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>上海交通大学艺术团《春华秋实》</b></span><br>
+                        <span style="font-size: 10pt;">
+Bilibili Video (BV13asPz5EHA), 2025.10.19.<br><span class="pub-link">[<a href="https://www.bilibili.com/video/BV13asPz5EHA/" target="_blank" rel="noopener noreferrer">Video</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-res-16">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://www.zhihu.com/question/651235899/answer/1961131569868673900" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-res-16.webp" alt="关于堆栈的界限" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>关于堆栈的界限</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 光电分析与图像处理, 2025.10.13.<br><span class="pub-link">[<a href="https://www.zhihu.com/question/651235899/answer/1961131569868673900" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-res-17">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/1960365509540295226" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-res-17.webp" alt="对简单CIS模型PTC下量化噪声模型的修正评估及展望" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>对简单CIS模型PTC下量化噪声模型的修正评估及展望</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 光电分析与图像处理, 2025.10.10.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/1960365509540295226" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-res-18">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/1957251283590321026" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-res-18.webp" alt="这才是真正的色彩科学(上)：从零到正确渲染DNG" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>这才是真正的色彩科学(上)：从零到正确渲染DNG</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 光电分析与图像处理, 2025.10.2.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/1957251283590321026" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="app-lac">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://y-g-jiang.github.io/LAC.html" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/app-lac.webp" alt="镜头光圈焦段关系比较器 (LAC)" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>镜头光圈焦段关系比较器 (LAC)</b></span><br>
+                        <span style="font-size: 10pt;">
+支持手机端查看<br>Interactive Web Application, 2025.<br><span class="pub-link">[<a href="https://y-g-jiang.github.io/LAC.html" target="_blank" rel="noopener noreferrer">Web App</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-res-19">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://www.zhihu.com/question/580893236/answer/1998721343936558176" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-res-19.webp" alt="高像素彩色相机缩图不可逆" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>高像素彩色相机缩图不可逆</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 光电分析与图像处理, 2025.7.31.<br><span class="pub-link">[<a href="https://www.zhihu.com/question/580893236/answer/1998721343936558176" target="_blank" rel="noopener noreferrer">Article</a>]</span> <span class="pub-link">[<a href="https://www.bilibili.com/video/BV1mbgEzrEaR/" title="高像素的缩图局限性 · 2025.7.31" target="_blank" rel="noopener noreferrer">Video</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-res-20">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/1928635033415054993" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-res-20.webp" alt="这才是真正的降噪功率谱：关于PTP能量谱的正确打开方式（施工中）" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>这才是真正的降噪功率谱：关于PTP能量谱的正确打开方式（施工中）</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 光电分析与图像处理, 2025.7.15.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/1928635033415054993" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-res-21">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://www.zhihu.com/question/294202945/answer/1927032862789574758" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-res-21.webp" alt="佳能16分光低通" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>佳能16分光低通</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 光电分析与图像处理, 2025.7.11.<br><span class="pub-link">[<a href="https://www.zhihu.com/question/294202945/answer/1927032862789574758" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-res-22">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/1924334911826945457" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-res-22.webp" alt="这才是真正的解析力：关于混叠伪色、锐度测量方法的一些讨论与改进、填充率与olpf的取舍" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>这才是真正的解析力：关于混叠伪色、锐度测量方法的一些讨论与改进、填充率与olpf的取舍</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 光电分析与图像处理, 2025.7.3.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/1924334911826945457" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-res-23">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/1920239119897978764" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-res-23.webp" alt="致所有看DPR标版的人的一封信" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>致所有看DPR标版的人的一封信</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 光电分析与图像处理, 2025.6.22.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/1920239119897978764" target="_blank" rel="noopener noreferrer">Article</a>]</span> <span class="pub-link">[<a href="https://www.bilibili.com/video/BV164YEzpEJN/" title="DPR标版错误及局限性 · 2025.6.22" target="_blank" rel="noopener noreferrer">Video</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-res-24">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/1910497314067428470" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-res-24.webp" alt="这才是真正的画质：关于CMOS动态范围测试标准的一些讨论与改进" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>这才是真正的画质：关于CMOS动态范围测试标准的一些讨论与改进</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 光电分析与图像处理, 2025.5.26.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/1910497314067428470" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="video-BV19DERzrEw7">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://www.bilibili.com/video/BV19DERzrEw7/" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/videos/BV19DERzrEw7.webp" alt="上海交通大学艺术团《百年涅槃》" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>上海交通大学艺术团《百年涅槃》</b></span><br>
+                        <span style="font-size: 10pt;">
+Bilibili Video (BV19DERzrEw7), 2025.5.19.<br><span class="pub-link">[<a href="https://www.bilibili.com/video/BV19DERzrEw7/" target="_blank" rel="noopener noreferrer">Video</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-res-25">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/1894958047790601984" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-res-25.webp" alt="一种从自相关视角捕获规律图像频率并量化的新方法" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>一种从自相关视角捕获规律图像频率并量化的新方法</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 光电分析与图像处理, 2025.4.13.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/1894958047790601984" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-res-26">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/26121600399" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-res-26.webp" alt="图片快速转Markdown内嵌代码工具" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>图片快速转Markdown内嵌代码工具</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 杂谈及其他软件, 2025.2.28.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/26121600399" target="_blank" rel="noopener noreferrer">Article</a>]</span> <span class="pub-link">[<a href="https://github.com/y-g-jiang/screenshottomarkdown" target="_blank" rel="noopener noreferrer">GitHub</a>]</span><br></span>
+                    </td>
+                </tr>
+                </tbody>
+                <tbody data-year="2024">
+                <tr class="publication-year">
+                    <th colspan="2" scope="rowgroup">2024</th>
+                </tr>
+                <tr data-pub-id="art-sci-0">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/7861733919" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-sci-0.webp" alt="流体力学：从零到N-S方程" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>流体力学：从零到N-S方程</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 科学计算与基础科学, 2024.11.30.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/7861733919" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-res-27">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/978171287" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-res-27.webp" alt="一种新的移轴修正/合照画面边角人脸畸变修正算法" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>一种新的移轴修正/合照画面边角人脸畸变修正算法</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 光电分析与图像处理, 2024.10.31.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/978171287" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-sci-1">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/711856848" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-sci-1.webp" alt="函数极限证明过程中涉及自变量取值的讨论" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>函数极限证明过程中涉及自变量取值的讨论</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 科学计算与基础科学, 2024.7.31.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/711856848" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-sci-2">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/703671242" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-sci-2.webp" alt="Mathematica基本功手册" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>Mathematica基本功手册</b></span><br>
+                        <span style="font-size: 10pt;">
+偏重基础知识讲解，做到对 Mathematica 自带帮助的补充作用<br>Zhihu · 科学计算与基础科学, 2024.5.31.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/703671242" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-sci-3">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/678778729" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-sci-3.webp" alt="非基元反应下决速步的判定" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>非基元反应下决速步的判定</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 科学计算与基础科学, 2024.1.31.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/678778729" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-sci-4">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/676531108" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-sci-4.webp" alt="在Na2CO3溶液中温度升高的氢离子浓度" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>在Na2CO3溶液中温度升高的氢离子浓度</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 科学计算与基础科学, 2024.1.31.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/676531108" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                </tbody>
+                <tbody data-year="2023">
+                <tr class="publication-year">
+                    <th colspan="2" scope="rowgroup">2023</th>
+                </tr>
+                <tr data-pub-id="art-misc-0">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/648602838" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-misc-0.webp" alt="花海" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>花海</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 杂谈, 2023.8.31.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/648602838" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-sci-5">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/632787378" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-sci-5.webp" alt="从一个模型的演化考察越南剧烈贫富差距的产生" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>从一个模型的演化考察越南剧烈贫富差距的产生</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 科学计算与基础科学, 2023.5.31.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/632787378" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-sci-6">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/621901329" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-sci-6.webp" alt="两体问题的约化质量的最简单理解" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>两体问题的约化质量的最简单理解</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 科学计算与基础科学, 2023.4.30.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/621901329" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="art-res-29">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/607565454" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-res-29.webp" alt="减速玻璃的原理与设计案例" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>减速玻璃的原理与设计案例</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 光电分析与图像处理, 2023.2.28.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/607565454" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                </tbody>
+                <tbody data-year="2022">
+                <tr class="publication-year">
+                    <th colspan="2" scope="rowgroup">2022</th>
+                </tr>
+                <tr data-pub-id="soft-lottery">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/523366935" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/soft-lottery.webp" alt="Lottery自动抽学号软件" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>Lottery自动抽学号软件</b></span><br>
+                        <span style="font-size: 10pt;">
+Software · Zhihu, 2022.6.30.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/523366935" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                <tr data-pub-id="soft-autocopier">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/508032841" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/soft-autocopier.webp" alt="Autocopier｜U盘自动备份软件" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>Autocopier｜U盘自动备份软件</b></span><br>
+                        <span style="font-size: 10pt;">
+Software · Zhihu, 2022.5.31.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/508032841" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                </tbody>
+                <tbody data-year="2021">
+                <tr class="publication-year">
+                    <th colspan="2" scope="rowgroup">2021</th>
+                </tr>
+                <tr data-pub-id="art-misc-1">
+                    <td width="30%" align="center" class="pub-left">
+                        <a href="https://zhuanlan.zhihu.com/p/694177265" target="_blank" rel="noopener noreferrer"><img width="225" height="127" class="pub-thumb" src="index_files/articles/art-misc-1.webp" alt="小心镜子" loading="lazy" decoding="async" border="0"></a>
+                    </td>
+                    <td class="pub-right">
+                        <span style="font-size: 12pt;"><b>小心镜子</b></span><br>
+                        <span style="font-size: 10pt;">
+Zhihu · 杂谈, 2021.12.31.<br><span class="pub-link">[<a href="https://zhuanlan.zhihu.com/p/694177265" target="_blank" rel="noopener noreferrer">Article</a>]</span><br></span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </font>
+
+        <br>
+        <hr size="2" align="left" noshade="">
+        <p style="font-size: 9pt; color: #666;">
+            Jiang Yaogeng (姜尧耕) &middot; y.g.jiang@sjtu.edu.cn &middot; Page design inspired by <a href="https://richzhang.github.io/" target="_blank" rel="noopener noreferrer">Richard Zhang</a>.
+        </p>
+        </font>
+</td></tr></tbody></table>
 </body>
 </html>
