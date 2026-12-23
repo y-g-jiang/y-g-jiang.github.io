@@ -49,7 +49,25 @@ const elements = {
 
 const allEntries = buildEntries();
 const allNodes = buildNodes(allEntries);
+const monthReader = document.querySelector("#monthReader");
 render();
+
+function openMonth(entry) {
+  monthReader.querySelector("#monthTitle").textContent = formatMonth(entry.date) + " 月记";
+  const body = monthReader.querySelector(".month-body");
+  body.textContent = entry.text;
+  monthReader.showModal();
+  body.scrollTop = 0;
+}
+
+function openLinkedMonth() {
+  const id = location.hash.slice(1).replace(/%3A/i, ":");
+  const entry = allEntries.find(item => item.type === "month" && item.id === id);
+  if (entry) {
+    elements.buttons.find(button => button.dataset.mode === "month").click();
+    openMonth(entry);
+  }
+}
 
 elements.menuButton.addEventListener("click", () => {
   setMenuOpen(!elements.toolbar.classList.contains("menu-open"));
@@ -67,6 +85,9 @@ elements.buttons.forEach((button) => {
     closeMenuOnMobile();
   });
 });
+
+openLinkedMonth();
+window.addEventListener("hashchange", openLinkedMonth);
 
 elements.searchInput.addEventListener("input", (event) => {
   cancelPanAnimation();
@@ -95,6 +116,10 @@ elements.cardLayer.addEventListener("click", (event) => {
     return;
   }
 
+  if (card.classList.contains("month")) {
+    openMonth(allEntries.find(entry => entry.id === card.dataset.entryId));
+    return;
+  }
   pushFocus(card.dataset.nodeId, event.clientX);
   render();
 });
@@ -340,14 +365,20 @@ function drawCards(entries, layout) {
   elements.cardLayer.innerHTML = orderedEntries
     .map((entry, index) => {
       const point = cardPositionFor(entry, index, layout);
+      const monthly = entry.type === "month";
+      const date = monthly ? formatMonth(entry.date) : formatDateRange(entry.date, entry.endDate);
+      const preview = monthly ? entry.text.split("\n\n", 1)[0] : entry.text;
+      const label = monthly
+        ? '<button type="button" class="entry-type" aria-haspopup="dialog" aria-label="阅读 ' + date + ' 月记全文">月记</button>'
+        : '<span class="entry-type">日记</span>';
       const active = state.focusEntryId === entry.id || state.focusEntryId === `${entry.date}:node` ? " active" : "";
       return `
         <article class="entry-card ${entry.type}${active}" data-entry-id="${entry.id}" data-node-id="${entry.date}:node" style="left:${point.x}px;top:${point.y}px">
           <div class="entry-meta">
-            <time datetime="${entry.date}">${formatDateRange(entry.date, entry.endDate)}</time>
-            <span class="entry-type">${typeText[entry.type]}</span>
+            <time datetime="${entry.date}">${date}</time>
+            ${label}
           </div>
-          <p>${escapeHTML(entry.text)}</p>
+          <p>${escapeHTML(preview)}</p>
         </article>
       `;
     })

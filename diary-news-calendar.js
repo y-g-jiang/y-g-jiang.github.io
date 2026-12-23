@@ -41,7 +41,7 @@
                 endDate,
                 type: e.type,
                 kind: 'Diary',
-                displayDate: formatRange(e.date, endDate),
+                displayDate: e.type === 'month' ? e.date.slice(0, 7).replace('-', '.') : formatRange(e.date, endDate),
                 kindLabel: e.type === 'month' ? '月记' : '日记',
                 preview,
                 body,
@@ -174,8 +174,10 @@
         modalBackdrop.querySelector('#diary-modal-title').textContent = entry.displayDate;
         const link = modalBackdrop.querySelector('.diary-modal-timeline-link');
         link.href = entry.href;
-        modalBackdrop.querySelector('.diary-modal-body').textContent = entry.body;
+        const body = modalBackdrop.querySelector('.diary-modal-body');
+        body.textContent = entry.body;
         modalBackdrop.hidden = false;
+        body.scrollTop = 0;
         document.body.style.overflow = 'hidden';
     }
 

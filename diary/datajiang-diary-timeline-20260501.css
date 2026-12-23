@@ -392,6 +392,54 @@ h1 {
 
 .entry-card.month .entry-type {
   background: var(--month);
+  border: 0;
+  cursor: pointer;
+}
+
+.entry-card.month p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+#monthReader {
+  width: min(680px, 92vw);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fffaf1;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+#monthReader::backdrop {
+  background: rgba(24, 32, 34, 0.45);
+}
+
+#monthReader form {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  border-bottom: 1px solid rgba(24, 32, 34, 0.16);
+}
+
+#monthReader button {
+  color: var(--month);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.month-body {
+  max-height: 70vh;
+  max-height: 70dvh;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 18px 20px;
+  line-height: 1.75;
 }
 
 .entry-card p {
