@@ -90,12 +90,11 @@
         }
 
         const topicsById = new Map(data.topics.map(topic => [topic.id, topic]));
-        const collections = ['highlights'];
         const formats = ['papers', 'web-apps', 'videos', 'articles'];
         const domains = ['imaging-cis', 'audio-recording', 'science-math'];
-        const primaryIds = new Set([...collections, ...formats, ...domains]);
+        const primaryIds = new Set([...formats, ...domains]);
         const groups = [
-            [{ id: 'all', label: 'All' }, ...collections.map(id => topicsById.get(id)).filter(Boolean)],
+            [{ id: 'all', label: 'All' }],
             formats.map(id => topicsById.get(id)).filter(Boolean),
             domains.map(id => topicsById.get(id)).filter(Boolean),
             data.topics.filter(topic => !primaryIds.has(topic.id))
@@ -103,7 +102,6 @@
 
         const icons = {
             all: ['M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z'],
-            highlights: ['m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z'],
             papers: ['M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z', 'M14 2v6h6', 'M8 13h8', 'M8 17h6'],
             'web-apps': ['M3 5h18v14H3Z', 'M3 9h18', 'm9 14 2 2 4-4'],
             videos: ['M3 3h18v18H3Z', 'm10 8 6 4-6 4Z'],
